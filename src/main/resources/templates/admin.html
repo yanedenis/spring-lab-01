@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Administration</title></head>
+<body>
+<h1>Users</h1>
+<table>
+  <tr><th>Username</th><th>Roles</th><th>Enabled</th></tr>
+  <tr th:each="u : ${users}">
+    <td th:text="${u.username}">name</td>
+    <td th:text="${u.roles}">roles</td>
+    <td th:text="${u.enabled}">true</td>
+  </tr>
+</table>
+<p><a th:href="@{/books}">Back to books</a></p>
+</body>
+</html>
