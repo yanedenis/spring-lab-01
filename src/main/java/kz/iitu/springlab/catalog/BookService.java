@@ -3,6 +3,7 @@ package kz.iitu.springlab.catalog;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,13 +37,14 @@ public class BookService {
                         .map(existingBook -> repository.save(new Book(null, book.title(), book.author(), book.year())));
     }
 
-    public boolean delete(long id) {
-        return repository.deleteById(id);
-    }
-
     public List<Book> findByYear(int year) {
         return repository.findAll().stream()
                          .filter(book -> book.year() == year)
                          .toList();
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    public boolean delete(long id) {
+        return repository.deleteById(id);
     }
 }
